@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0a0a0b;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: #26262a;
+  }
+}
+
+/* Strict 7-color Studio scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #26262a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9a9aa5;
+}
+
+/* Strict flat range sliders */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #26262a;
+  height: 4px;
+  border-radius: 4px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: #4a9eff;
+  cursor: pointer;
+  border: 1px solid #0a0a0b;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: #4a9eff;
+  cursor: pointer;
+  border: 1px solid #0a0a0b;
+}
+
+/* Strictly isolated Stories of Empires game surface (never affects Studio) */
+[data-tsbe-surface="stories-of-empires"] {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-editorial: "Source Serif 4", Georgia, serif;
+  font-family: var(--font-editorial);
+}
+
+[data-tsbe-surface="stories-of-empires"] .font-display {
+  font-family: var(--font-display);
+}
+
+[data-tsbe-surface="stories-of-empires"] * {
+  border-color: #2d281e;
+}
+
+[data-tsbe-surface="stories-of-empires"] ::-webkit-scrollbar-track {
+  background: #0a0907;
+}
+
+[data-tsbe-surface="stories-of-empires"] ::-webkit-scrollbar-thumb {
+  background: #2d281e;
+}
+
+[data-tsbe-surface="stories-of-empires"] ::-webkit-scrollbar-thumb:hover {
+  background: #d6b26e;
+}

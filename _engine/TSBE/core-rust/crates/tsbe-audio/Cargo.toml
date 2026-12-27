@@ -1,0 +1,19 @@
+[package]
+name = "tsbe-audio"
+version = "0.1.0"
+edition = "2021"
+description = "TSBE real OS audio drivers (cpal Desktop, AAudio/Oboe Android, Web Audio host bridge) wired behind audio_dsp and midi."
+
+[features]
+default = []
+# Real Desktop OS audio driver (WASAPI on Windows, ALSA/PipeWire on Linux, CoreAudio on macOS).
+desktop-cpal = ["dep:cpal"]
+# Real Android low-latency audio driver (AAudio primary, OpenSL ES fallback via Oboe).
+android-oboe = ["dep:oboe"]
+# WebAssembly AudioWorklet / Web Audio host pull bridge.
+web-audio = []
+
+[dependencies]
+tsbe-studio = { path = "../tsbe-studio" }
+cpal = { version = "0.15", optional = true }
+oboe = { version = "0.6", optional = true }

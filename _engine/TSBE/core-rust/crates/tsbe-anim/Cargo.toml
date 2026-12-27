@@ -1,0 +1,9 @@
+[package]
+name = "tsbe-anim"
+version = "0.1.0"
+edition = "2021"
+description = "TSBE unified skeletal animation & mocap runtime connecting 20 animation modules (FABRIK, 2-bone IK, blend spaces, motion matching, FACS, mocap retarget, LBS skinning)."
+
+[dependencies]
+tsbe-features = { path = "../tsbe-features" }
+tsbe-studio = { path = "../tsbe-studio" }

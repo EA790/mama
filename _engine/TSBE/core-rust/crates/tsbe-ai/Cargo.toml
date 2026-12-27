@@ -1,0 +1,9 @@
+[package]
+name = "tsbe-ai"
+version = "0.1.0"
+edition = "2021"
+description = "TSBE Phase B2 Advanced AI (Behavior Trees, Utility AI, GOAP, APC) & Recast-style Voxel Navmesh + RVO/ORCA Crowd"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

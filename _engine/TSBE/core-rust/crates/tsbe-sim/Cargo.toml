@@ -1,0 +1,10 @@
+[package]
+name = "tsbe-sim"
+version = "0.1.0"
+edition = "2021"
+description = "TSBE deterministic simulation crate: calendar, characters, stats, economy, diplomacy, narrative, seeded 9x9 Hex War, and stats-gated endings."
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tsbe-content = { path = "../tsbe-content" }

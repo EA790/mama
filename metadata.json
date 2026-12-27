@@ -1,0 +1,6 @@
+{
+  "name": "TSBE Studio",
+  "description": "The ShutBerry Engine (TSBE) Phase A1 Studio shell with live WebGL2 PBR debug viewport, C++ Software PBR golden reference, and 6-page workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

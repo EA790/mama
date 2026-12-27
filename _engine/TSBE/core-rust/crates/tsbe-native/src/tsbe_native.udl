@@ -1,0 +1,31 @@
+// Frozen C-ABI v1.0 UniFFI interface definition for Android / Kotlin / Java bindings.
+// Generate bindings with:
+//   uniffi-bindgen generate src/tsbe_native.udl --language kotlin --out-dir bindings/kotlin
+
+namespace tsbe_native {
+  u32 tsbe_abi_version();
+
+  FallbackResolution resolve_fallback_chain(
+    boolean has_vulkan_13,
+    boolean has_vulkan_11,
+    boolean has_opengl_32,
+    boolean has_gles_30
+  );
+
+  u32 fnv1a_32(bytes payload);
+  u32 tsbe_sim_hex_war_run(u64 seed, u32 max_ticks);
+  string tsbe_renderer_fallback_chain_json();
+};
+
+enum FallbackStage {
+  "Vulkan13",
+  "Vulkan11",
+  "OpenGl32",
+  "Gles30",
+  "SoftwarePbr",
+};
+
+dictionary FallbackResolution {
+  FallbackStage active;
+  sequence<string> audit_log;
+};

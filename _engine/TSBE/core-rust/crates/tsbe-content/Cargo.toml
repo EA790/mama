@@ -1,0 +1,9 @@
+[package]
+name = "tsbe-content"
+version = "0.1.0"
+edition = "2021"
+description = "TSBE data-driven content schema validator (serde validation, cross-reference checks for stories, events, fate nodes, and stats-gated endings)."
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
