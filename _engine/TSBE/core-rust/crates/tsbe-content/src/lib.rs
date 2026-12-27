@@ -1,6 +1,6 @@
 //! `tsbe-content` — Serde schema validation & cross-reference checker for
-//! TSBE story/campaign packs (validates all 94 Stories of Empires events across
-//! Alexander, Napoleon, and Muhammad Ali plus all 56 endings).
+//! TSBE narrative story/campaign packs (events, choices, fate nodes, and
+//! stats-gated endings).
 
 use std::collections::{HashMap, HashSet};
 use std::fs;
@@ -17,10 +17,16 @@ pub struct Place {
     pub lng: f64,
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, Default)]
 pub struct ResourceEffect {
-    pub resource: String,
+    #[serde(default)]
+    pub resource: Option<String>,
+    #[serde(default)]
     pub amount: i64,
+    #[serde(default)]
+    pub flag: Option<String>,
+    #[serde(default)]
+    pub cost: Option<String>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -269,7 +275,7 @@ pub fn validate_story_pack(pack: &StoryPack) -> Vec<ValidationIssue> {
     issues
 }
 
-/// Loads and validates a list of story JSON files (e.g. `alexander.json`, `napoleon.json`, `muhammad_ali.json`).
+/// Loads and validates a list of TSBE story JSON files.
 pub fn validate_story_files<P: AsRef<Path>>(paths: &[P]) -> Result<ContentValidationReport, String> {
     let mut issues = Vec::new();
     let mut total_events = 0usize;
@@ -302,17 +308,60 @@ mod tests {
     use super::*;
 
     #[test]
-    fn validates_all_94_stories_of_empires_events() {
-        let base = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../../data/stories");
-        let files = [
-            base.join("alexander.json"),
-            base.join("napoleon.json"),
-            base.join("muhammad_ali.json"),
-        ];
-        let report = validate_story_files(&files).expect("all 3 story JSONs parse cleanly");
-        assert!(report.ok, "validation issues: {:?}", report.issues);
-        assert_eq!(report.stories_checked, 3);
-        assert_eq!(report.total_events, 94);
-        assert_eq!(report.total_endings, 56);
+    fn validates_generic_story_pack_and_detects_broken_refs() {
+        let valid_json = r#"{
+            "codename": "sample_campaign",
+            "character": { "name": "Navigator" },
+            "span": { "start": 100, "end": 120 },
+            "fateNodes": ["ev-001"],
+            "events": [
+                {
+                    "id": "ev-001",
+                    "year": 100,
+                    "season": 0,
+                    "place": { "name": "Harbor", "lat": 35.0, "lng": 25.0 },
+                    "title": "Departure",
+                    "summary": "The fleet leaves port.",
+                    "options": [
+                        {
+                            "id": "opt-a",
+                            "label": "Sail north",
+                            "effects": [
+                                { "resource": "coin", "amount": 5 },
+                                { "flag": "route:north", "cost": "supply" }
+                            ],
+                            "stats": { "smart": 2 },
+                            "ending": "end-alt-1"
+                        }
+                    ]
+                }
+            ],
+            "endings": [
+                {
+                    "id": "end-alt-1",
+                    "type": "alternate",
+                    "title": "Northern Passage",
+                    "text": "A new trade route opens.",
+                    "eventId": "ev-001",
+                    "requires": { "stats": [{ "key": "smart", "min": 60 }], "flags": [] }
+                }
+            ],
+            "canonEnding": {
+                "id": "end-canon",
+                "type": "canon",
+                "title": "Homecoming",
+                "text": "The fleet returns safely.",
+                "eventId": "ev-001"
+            }
+        }"#;
+
+        let pack: StoryPack = serde_json::from_str(valid_json).expect("valid pack deserializes");
+        let issues = validate_story_pack(&pack);
+        assert!(issues.is_empty(), "expected 0 issues, got: {issues:?}");
+
+        let mut broken = pack.clone();
+        broken.fate_nodes.push("missing-event".into());
+        let broken_issues = validate_story_pack(&broken);
+        assert_eq!(broken_issues.len(), 1);
     }
 }

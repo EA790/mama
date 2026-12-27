@@ -96,7 +96,7 @@ fn main() -> ExitCode {
         return ExitCode::SUCCESS;
     }
 
-    let host = match NativeHost::open(Session::new_project("Stories of Empires"), size.0, size.1) {
+    let host = match NativeHost::open(Session::new_project("TSBE Project"), size.0, size.1) {
         Ok(host) => host,
         Err(error) => {
             eprintln!("tsbe-studio-native: {error}");

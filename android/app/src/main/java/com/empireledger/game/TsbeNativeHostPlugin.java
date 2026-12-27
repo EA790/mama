@@ -216,7 +216,7 @@ public class TsbeNativeHostPlugin extends Plugin {
         private final int height;
         private final Bitmap bitmap;
         private final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
-        private final Rect src = new Rect(0, 0, width, height);
+        private final Rect src;
         private final Rect dst = new Rect();
         private long lastFrameAt = 0L;
         private boolean running = false;
@@ -240,9 +240,10 @@ public class TsbeNativeHostPlugin extends Plugin {
             super(TsbeNativeHostPlugin.this.getContext());
             this.width = width;
             this.height = height;
-            // RGBA_8888 stores bytes R,G,B,A in memory, which is exactly what
-            // `nativeFrame` returns, so the copy needs no per-pixel loop.
-            this.bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.RGBA_8888);
+            this.src = new Rect(0, 0, width, height);
+            // ARGB_8888 stores bytes R,G,B,A in memory for copyPixelsFromBuffer,
+            // matching `nativeFrame` directly with no per-pixel conversion loop.
+            this.bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
             setFocusable(true);
         }
 

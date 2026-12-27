@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Stories of Empires",
-  "version": "2.1.0",
-  "identifier": "com.empireledger.game",
+  "productName": "TSBE Studio",
+  "version": "0.1.0",
+  "identifier": "com.shutberry.tsbe.studio",
   "build": {
     "frontendDist": "../../../dist",
     "beforeBuildCommand": "npm run build"
@@ -12,7 +12,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Stories of Empires",
+        "title": "TSBE Studio",
         "url": "index.html",
         "width": 1280,
         "height": 800,
@@ -31,8 +31,8 @@
     "active": true,
     "targets": ["nsis", "msi", "appimage"],
     "icon": ["icons/icon.png"],
-    "category": "Game",
-    "shortDescription": "A life, a realm, a choice.",
-    "longDescription": "Stories of Empires running on The ShutBerry Engine (TSBE) with Rust tsbe-sim/tsbe-content core and C++ PBR renderer."
+    "category": "DeveloperTool",
+    "shortDescription": "The ShutBerry Engine (TSBE) Studio workbench.",
+    "longDescription": "The ShutBerry Engine (TSBE) authoring workbench with Rust simulation/content libraries and C++ PBR renderer."
   }
 }

@@ -57,7 +57,7 @@ impl Calendar {
     }
 }
 
-/// Character core stats matching Stories of Empires (`0..=100`).
+/// Character core stats (`0..=100`).
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
 pub struct CharacterStats {
     pub smart: i32,
@@ -355,12 +355,17 @@ impl SimWorld {
             .ok_or_else(|| format!("option '{option_id}' not found on event '{}'", event.id))?;
 
         for eff in &opt.effects {
-            match eff.resource.as_str() {
-                "coin" => self.economy.coin += eff.amount,
-                "influence" => self.economy.influence += eff.amount,
-                "manpower" => self.economy.manpower = (self.economy.manpower + eff.amount).max(0),
-                "food" => self.economy.food = (self.economy.food + eff.amount).max(0),
-                _ => {}
+            if let Some(res) = eff.resource.as_deref() {
+                match res {
+                    "coin" => self.economy.coin += eff.amount,
+                    "influence" => self.economy.influence += eff.amount,
+                    "manpower" => self.economy.manpower = (self.economy.manpower + eff.amount).max(0),
+                    "food" => self.economy.food = (self.economy.food + eff.amount).max(0),
+                    _ => {}
+                }
+            }
+            if let Some(ref flag) = eff.flag {
+                self.flags.insert(flag.clone());
             }
         }
         for (k, v) in &opt.stats {
@@ -398,7 +403,7 @@ impl SimWorld {
     }
 }
 
-/// Stories of Empires fixed historical starting profiles (migrated from TS `profiles.ts`).
+/// Generic starting stat profile for a narrative character (data-driven; game crates supply concrete values).
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
 pub struct StoryBaselineProfile {
     pub smart: i32,
@@ -408,13 +413,21 @@ pub struct StoryBaselineProfile {
     pub fitness: i32,
 }
 
-pub fn story_baseline_profile(character: &str) -> StoryBaselineProfile {
-    match character {
-        "alexander" => StoryBaselineProfile { smart: 78, looks: 84, happiness: 62, sadness: 20, fitness: 92 },
-        "napoleon" => StoryBaselineProfile { smart: 94, looks: 48, happiness: 48, sadness: 32, fitness: 70 },
-        "muhammad_ali" => StoryBaselineProfile { smart: 82, looks: 56, happiness: 44, sadness: 38, fitness: 74 },
-        _ => StoryBaselineProfile { smart: 50, looks: 50, happiness: 50, sadness: 15, fitness: 50 },
+impl StoryBaselineProfile {
+    pub const fn neutral() -> Self {
+        Self { smart: 50, looks: 50, happiness: 50, sadness: 15, fitness: 50 }
     }
+
+    pub fn from_table(
+        table: &BTreeMap<String, StoryBaselineProfile>,
+        character: &str,
+    ) -> Self {
+        table.get(character).copied().unwrap_or_else(Self::neutral)
+    }
+}
+
+pub fn story_baseline_profile(_character: &str) -> StoryBaselineProfile {
+    StoryBaselineProfile::neutral()
 }
 
 /// Deterministic event battle seed derivation for 9x9 Hex War (migrated from TS).

@@ -7,7 +7,7 @@ Fallback when Python is unavailable on a developer host: `tsbe-studio` Rust CLI.
 Capabilities:
   - Parse Wavefront OBJ files and export valid glTF 2.0 JSON assets.
   - Validate triangle counts against the Mali-G57 100k tri/model mobile budget.
-  - Validate TSBE Stories of Empires JSON packs (schema & event count checks).
+  - Validate TSBE narrative JSON packs (schema & event count checks).
   - Generate SHA-256 asset manifest checksums.
 """
 

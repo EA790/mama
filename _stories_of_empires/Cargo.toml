@@ -1,0 +1,9 @@
+[package]
+name = "stories-of-empires"
+version = "2.1.0"
+edition = "2021"
+description = "Stories of Empires game layer consuming TSBE engine libraries (tsbe-content, tsbe-sim)."
+
+[dependencies]
+tsbe-content = { path = "../_engine/TSBE/core-rust/crates/tsbe-content" }
+tsbe-sim = { path = "../_engine/TSBE/core-rust/crates/tsbe-sim" }

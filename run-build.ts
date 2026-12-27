@@ -152,7 +152,7 @@ export function planExportTargets(
         {
           label: 'Compile TSBE Rust/C++ core & bundle Windows NSIS installer',
           command:
-            'cargo tauri build --config _engine/TSBE/desktop/tauri.conf.json --target x86_64-pc-windows-msvc --bundles nsis,msi',
+            'cargo tauri build --config _stories_of_empires/desktop/tauri.conf.json --target x86_64-pc-windows-msvc --bundles nsis,msi',
           requiredBinaries: ['cargo'],
         },
       ],
@@ -161,13 +161,13 @@ export function planExportTargets(
       target: 'appimage',
       title: 'Linux AppImage (Desktop)',
       packagingStack: 'Tauri v2 + Rust Core + C++ PBR Renderer (AppImage)',
-      outputArtifact: '_engine/TSBE/desktop/target/release/bundle/appimage/Stories_of_Empires_2.1.0_amd64.AppImage',
-      verificationCommand: 'sha256sum _engine/TSBE/desktop/target/release/bundle/appimage/Stories_of_Empires_2.1.0_amd64.AppImage',
+      outputArtifact: '_stories_of_empires/desktop/target/release/bundle/appimage/Stories_of_Empires_2.1.0_amd64.AppImage',
+      verificationCommand: 'sha256sum _stories_of_empires/desktop/target/release/bundle/appimage/Stories_of_Empires_2.1.0_amd64.AppImage',
       steps: [
         {
           label: 'Compile TSBE Rust/C++ core & bundle Linux AppImage',
           command:
-            'cargo tauri build --config _engine/TSBE/desktop/tauri.conf.json --bundles appimage',
+            'cargo tauri build --config _stories_of_empires/desktop/tauri.conf.json --bundles appimage',
           requiredBinaries: ['cargo'],
         },
       ],
